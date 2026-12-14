@@ -71,9 +71,8 @@ h1,h2,h3,p{margin:0;font-weight:inherit}
    ========================================================= */
 .site-header{position:fixed;inset:0 0 auto 0;z-index:100;height:var(--header);background:var(--bordo);color:var(--crema);border-bottom:1px solid rgba(243,238,232,.75);transition:transform .55s var(--ease)}
 .site-header__in{height:100%;max-width:1440px;margin:0 auto;padding:0 96px;display:flex;align-items:center;justify-content:space-between}
-.site-header .logo{display:block;width:112px}
-/* logo nuevo (sin margen en el archivo): mismo tamaño y lugar de trazo que el anterior */
-.site-header .logo img{display:block;width:98.06%;margin:.875% 0 .8% .96%}
+.site-header .logo{display:block;width:131px}
+.site-header .logo img{display:block;width:100%}
 
 .nav{display:flex;align-items:center;gap:46px}
 .nav a{font-family:var(--label);font-size:14px;letter-spacing:.01em;text-transform:uppercase;padding:6px 0;transition:color .3s var(--ease)}
@@ -144,10 +143,11 @@ a.tab:hover span,a.tab:focus-visible span{font-weight:800}
 .hero__sub{display:block;margin-top:calc(26 * var(--u));font-family:var(--label);font-weight:600;font-size:max(13px,calc(15 * var(--u)));letter-spacing:.12em}
 
 /* alfiler: alfiler fijo + colgantes que se mecen */
-.pin{position:absolute;left:calc(145 * var(--u));top:calc(50% - 36px - 142 * var(--u));width:calc(272.3 * var(--u));aspect-ratio:542/526;pointer-events:none}
+.pin{position:absolute;left:calc(209 * var(--u));top:calc(50% - 36px - 200 * var(--u));width:calc(272.3 * var(--u));aspect-ratio:542/526;pointer-events:none}
 .pin__perlas,.pin__pua{rotate:calc(var(--push,0) * 1deg)}
 .pin img{position:absolute;max-width:none}
-.pin__base{inset:0;width:100%;z-index:2}
+/* alfiler liso: más chico, con la apertura sobre la "u"; el aro queda donde cuelgan los dijes */
+.pin__base{left:1.9%;top:22.5%;width:76.5%;z-index:2}
 .pin__perlas{width:37.6%;left:-20.1%;top:81.7%;transform-origin:88% 3%;z-index:1}
 .pin__pua{width:43.1%;left:-2.3%;top:88.1%;transform-origin:30% 2%;z-index:1}
 
@@ -220,8 +220,8 @@ a.tab:hover span,a.tab:focus-visible span{font-weight:800}
 .ficha__text{position:absolute;left:calc(838 * var(--u));top:calc(162 * var(--u));width:calc(445 * var(--u));color:var(--bordo)}
 /* "Hola! Soy" alineado al logo, apenas girado */
 .ficha__name{display:block;line-height:1}
-.ficha__hola{width:calc(151 * var(--u));transform:rotate(-3deg);transform-origin:0 100%;margin:0 0 calc(6 * var(--u)) calc(4 * var(--u))}
-.ficha__logo{width:calc(282 * var(--u));transform:rotate(-1.5deg);transform-origin:0 50%}
+.ficha__hola{width:calc(151 * var(--u));transform:rotate(-3deg);transform-origin:0 100%;margin:0 0 calc(14 * var(--u)) 0}
+.ficha__logo{width:calc(283 * var(--u))}
 .card__txt img{width:100%}
 .card__txt .card__logo{position:absolute;left:-.6%;top:-3.5%;width:43%}
 .ficha__text p{margin-top:calc(26 * var(--u));font-size:max(14px,calc(16 * var(--u)));line-height:1.3}
