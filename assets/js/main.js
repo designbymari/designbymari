@@ -161,6 +161,17 @@
     } else reveal();
   }
 
+  /* ---------- Ficha: el hero entra entero en la pantalla ---------- */
+  const fh = $('.fh');
+  if (fh){
+    const fhFit = () => {
+      if (!desktop.matches){ fh.style.removeProperty('--fhs'); return; }
+      const top = header ? header.offsetHeight : 96;
+      fh.style.setProperty('--fhs', Math.min(1, document.documentElement.clientWidth / 1440, (window.innerHeight - top) / 901).toFixed(4));
+    };
+    fhFit(); window.addEventListener('resize', fhFit);
+  }
+
   /* ---------- Pantalla de carga (solo la primera vez por visita) ---------- */
   const loader = $('#loader');
   if (loader){
@@ -417,8 +428,7 @@
   /* ---------- Caso: videos que se pausan fuera de pantalla ---------- */
   $$('[data-autovideo]').forEach(v => {
     if (reduce){ v.removeAttribute('autoplay'); v.pause(); return; }
-    ScrollTrigger.create({trigger:v, start:'top bottom', end:'bottom top',
-      onToggle: s => { if (s.isActive) v.play().catch(()=>{}); else v.pause(); }});
+    new IntersectionObserver(es => { if (es[0].isIntersecting) v.play().catch(()=>{}); else v.pause(); }, {threshold:.15}).observe(v);
   });
 
   /* ---------- Caso: galerías que pasan solas (sin efecto) + puntitos ---------- */
@@ -457,8 +467,7 @@
     };
     const tick = () => { show((i + 1) % imgs.length); restart(); };
     show(0);
-    ScrollTrigger.create({trigger:st, start:'top 85%', end:'bottom 10%',
-      onToggle: s => { active = s.isActive; restart(); }});
+    new IntersectionObserver(es => { const on = es[0].isIntersecting; if (on !== active){ active = on; restart(); } }, {threshold:.35}).observe(st);
   });
 
   /* ---------- Caso: header transparente sobre el hero ---------- */
@@ -473,8 +482,7 @@
     $$('.cs-sec .cs-in > *, .cs-uso .cs-stack').filter(el => !(desktop.matches && el.closest('[data-hscroll]'))).forEach(el => gsap.from(el, {y:40, opacity:0, duration:.9, ease:'power2.out',
       scrollTrigger:{trigger:el, start:'top 88%', once:true}}));
     // la imagen final sube desde abajo
-    const fin = $('.cs-final img');
-    if (fin) gsap.fromTo(fin, {yPercent:22}, {yPercent:0, ease:'none', scrollTrigger:{trigger:'.cs-final', start:'top bottom', end:'top 35%', scrub:.6}});
+
   }
 
 
@@ -493,20 +501,22 @@
       fitSecs();
       const ins = secs.map(sec => $('.cs-in', sec));
       if (!reduce) gsap.set(ins.slice(1), {autoAlpha:0});
-      const tl = gsap.timeline({scrollTrigger:{trigger:wrap, start:'top top', end:() => '+=' + Math.round(window.innerHeight * (secs.length - 1) * 1.5), pin:true, scrub:reduce ? true : .7,
-        invalidateOnRefresh:true, onRefresh:fitSecs,
-        snap:{snapTo:'labels', duration:{min:.25, max:.7}, delay:.08, ease:'power1.inOut'}}});
+      const len = () => Math.round(window.innerHeight * (secs.length - 1) * 1.6);
+      const setLen = () => wrap.style.setProperty('--hs-d', len() + 'px');
+      setLen();
+      const tl = gsap.timeline({scrollTrigger:{trigger:wrap, start:'top top', end:() => '+=' + len(), scrub:reduce ? true : 1.2,
+        invalidateOnRefresh:true, onRefreshInit:setLen, onRefresh:fitSecs}});
       tl.addLabel('s0');
       secs.forEach((sec, i) => {
         if (!i) return;
-        tl.to({}, {duration:.35})                                       // pequeño stop en cada sección
-          .to(track, {x:() => -window.innerWidth * i, duration:1, ease:'power2.inOut'})
+        tl.to({}, {duration:.6})                                        // stop en cada sección
+          .to(track, {x:() => -window.innerWidth * i, duration:1, ease:'sine.inOut'})
           .to(ins[i - 1], {autoAlpha:0, duration:.45, ease:'power1.in'}, '<')
           .to(ins[i], {autoAlpha:1, duration:.55, ease:'power1.out'}, '<.45')
           .addLabel('s' + i);
       });
-      tl.to({}, {duration:.35}).addLabel('fin');
-      return () => { gsap.set([track, ...ins], {clearProps:'all'}); ins.forEach(n => n.style.removeProperty('--fit')); };
+      tl.to({}, {duration:.6}).addLabel('fin');
+      return () => { gsap.set([track, ...ins], {clearProps:'all'}); ins.forEach(n => n.style.removeProperty('--fit')); wrap.style.removeProperty('--hs-d'); };
     });
     $$('img, video', wrap).forEach(m => { if (m.tagName === 'IMG' && !m.complete) m.addEventListener('load', () => ScrollTrigger.refresh(), {once:true}); });
   });
@@ -626,7 +636,7 @@
     const track = $('[data-tl-track]', tl), hitos = $$('[data-hito]', tl);
     const mm = gsap.matchMedia();
     mm.add('(min-width: 1024px)', () => {
-      const n = hitos.length, per = 1.25;          // pantallas de scroll por hito (incluye el stop)
+      const n = hitos.length, per = 1.6;           // pantallas de scroll por hito (incluye el stop)
       const setLen = () => {
         tl.style.setProperty('--tl-d', Math.round(window.innerHeight * (n - 1) * per) + 'px');
         // achicar los hitos si la pantalla es baja
@@ -634,15 +644,15 @@
         tl.style.setProperty('--tfit', Math.min(1, avail / 560).toFixed(3));
       };
       setLen();
-      const tlm = gsap.timeline({scrollTrigger:{trigger:tl, start:'top top', end:() => '+=' + Math.round(window.innerHeight * (n - 1) * per), scrub:reduce ? true : .7,
-        invalidateOnRefresh:true, onRefreshInit:setLen, snap:reduce ? false : {snapTo:'labels', duration:{min:.25, max:.7}, delay:.08, ease:'power1.inOut'}}});
+      const tlm = gsap.timeline({scrollTrigger:{trigger:tl, start:'top top', end:() => '+=' + Math.round(window.innerHeight * (n - 1) * per), scrub:reduce ? true : 1.2,
+        invalidateOnRefresh:true, onRefreshInit:setLen}});
       tlm.addLabel('h0');
       hitos.forEach((h, i) => { if (!i) return;
-        tlm.to({}, {duration:.3})
-          .to(track, {x:() => -window.innerWidth * i, duration:1, ease:'power2.inOut'})
+        tlm.to({}, {duration:.6})                                     // stop en cada hito
+          .to(track, {x:() => -window.innerWidth * i, duration:1, ease:'sine.inOut'})
           .addLabel('h' + i);
       });
-      tlm.to({}, {duration:.3}).addLabel('fin');
+      tlm.to({}, {duration:.6}).addLabel('fin');
       window.addEventListener('resize', setLen);
       return () => { window.removeEventListener('resize', setLen); gsap.set(track, {clearProps:'all'}); tl.style.removeProperty('--tl-d'); };
     });
