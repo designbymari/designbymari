@@ -161,6 +161,14 @@
     } else reveal();
   }
 
+  /* ---------- Ficha: cortina entre secciones (cada una se frena cuando terminó de verse) ---------- */
+  const curtains = $$('[data-curtain]');
+  if (curtains.length){
+    const ct = () => curtains.forEach(c => c.style.setProperty('--ct', Math.min(0, window.innerHeight - c.offsetHeight) + 'px'));
+    ct(); window.addEventListener('resize', ct); window.addEventListener('load', ct);
+    if (window.ResizeObserver) curtains.forEach(c => new ResizeObserver(ct).observe(c));
+  }
+
   /* ---------- Ficha: el hero entra entero en la pantalla ---------- */
   const fh = $('.fh');
   if (fh){
@@ -580,7 +588,7 @@
     const close = () => { const done = () => { lb.hidden = true; document.documentElement.classList.remove('lb-open'); back && back.focus && back.focus(); };
       if (reduce) done(); else gsap.to(lb, {opacity:0, duration:.22, onComplete:done}); };
     serieImgs.forEach((im, k) => {
-      im.tabIndex = 0; im.setAttribute('role', 'button'); im.style.cursor = 'zoom-in';
+      im.tabIndex = 0; im.setAttribute('role', 'button');
       im.addEventListener('click', () => open(k));
       im.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' '){ e.preventDefault(); open(k); } });
       im.addEventListener('contextmenu', e => e.preventDefault());
@@ -666,7 +674,7 @@
     mm.add('(min-width: 1024px)', () => {
       let cur = 0;
       const set = k => { if (k === cur) return; cur = k; cards.forEach((c, n) => c.classList.toggle('is-on', n === k)); };
-      const st = ScrollTrigger.create({trigger:form, start:'top top', end:'bottom bottom',
+      const st = ScrollTrigger.create({trigger:form, start:'top top', end:() => '+=' + Math.round(window.innerHeight * 1.5),
         onUpdate:self => set(Math.min(cards.length - 1, Math.floor(self.progress * cards.length * .999)))});
       return () => { st.kill(); cards.forEach((c, n) => c.classList.toggle('is-on', n === 0)); };
     });
