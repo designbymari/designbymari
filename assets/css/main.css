@@ -145,7 +145,8 @@ a.tab:hover span,a.tab:focus-visible span{font-weight:800}
 .hero__sub{display:block;margin-top:calc(26 * var(--u));font-family:var(--label);font-weight:600;font-size:max(13px,calc(15 * var(--u)));letter-spacing:.12em}
 
 /* alfiler: alfiler fijo + colgantes que se mecen */
-.pin{position:absolute;left:calc(233 * var(--u));top:calc(50% - 36px - 200 * var(--u));width:calc(272.3 * var(--u));aspect-ratio:542/526;pointer-events:none}
+/* el alfiler pasa por delante de la "u", como si la atravesara */
+.pin{position:absolute;z-index:2;left:calc(232 * var(--u));top:calc(50% - 36px - 200 * var(--u));width:calc(272.3 * var(--u));aspect-ratio:542/526;pointer-events:none}
 .pin__perlas,.pin__pua{rotate:calc(var(--push,0) * 1deg)}
 .pin img{position:absolute;max-width:none}
 /* alfiler liso: más chico, con la apertura sobre la "u"; el aro queda donde cuelgan los dijes */
