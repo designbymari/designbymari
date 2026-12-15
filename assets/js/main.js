@@ -223,10 +223,12 @@
   /* ---------- Alfiler: colgantes que se mecen con el viento y con el paso del mouse ---------- */
   const perlas = $('.pin__perlas'), pua = $('.pin__pua');
   if (perlas && pua && !reduce){
-    const wind = (el, amp, dur, delay) => gsap.timeline({repeat:-1, yoyo:true, delay})
-      .fromTo(el, {rotation:-amp}, {rotation:amp, duration:dur, ease:'sine.inOut'});
-    const t1 = wind(perlas, 3, 2.4, 0);
-    const t2 = wind(pua, 2.5, 2.9, .6);
+    // el giro de base de cada dije se define en main.css con --giro (en grados)
+    const w1 = {r:0}, w2 = {r:0};
+    const wind = (o, amp, dur, delay) => gsap.timeline({repeat:-1, yoyo:true, delay})
+      .fromTo(o, {r:-amp}, {r:amp, duration:dur, ease:'sine.inOut'});
+    const t1 = wind(w1, 3, 2.4, 0);
+    const t2 = wind(w2, 2.5, 2.9, .6);
     const gust = () => {
       gsap.to([t1, t2], {timeScale: gsap.utils.random(.7, 1.5), duration: 1.5, ease:'sine.inOut'});
       gsap.delayedCall(gsap.utils.random(2.5, 5), gust);
@@ -236,7 +238,7 @@
     const hero = $('.hero');
     let mouse = null;
     hero.addEventListener('mousemove', e => { mouse = {x:e.clientX, y:e.clientY}; }, {passive:true});
-    const hs = [{el:perlas, v:0, p:0}, {el:pua, v:0, p:0}];
+    const hs = [{el:perlas, w:w1, v:0, p:0}, {el:pua, w:w2, v:0, p:0}];
     const tick = () => {
       hs.forEach(s => {
         let target = 0;
@@ -249,7 +251,8 @@
         }
         // resorte: llega al objetivo y rebota un poco al soltarse
         s.v += (target - s.p) * .08; s.v *= .86; s.p += s.v;
-        s.el.style.setProperty('--push', s.p.toFixed(2));
+        const giro = parseFloat(getComputedStyle(s.el).getPropertyValue('--giro')) || 0;
+        s.el.style.transform = 'rotate(' + (giro + s.w.r + s.p).toFixed(2) + 'deg)';
       });
       requestAnimationFrame(tick);
     };

@@ -146,13 +146,14 @@ a.tab:hover span,a.tab:focus-visible span{font-weight:800}
 
 /* alfiler: alfiler fijo + colgantes que se mecen */
 /* el alfiler pasa por delante de la "u", como si la atravesara */
-.pin{position:absolute;z-index:2;left:calc(232 * var(--u));top:calc(50% - 36px - 200 * var(--u));width:calc(272.3 * var(--u));aspect-ratio:542/526;pointer-events:none}
-.pin__perlas,.pin__pua{rotate:calc(var(--push,0) * 1deg)}
+.pin{position:absolute;z-index:2;left:calc(277 * var(--u));top:calc(50% - 36px - 199 * var(--u));width:calc(272.3 * var(--u));aspect-ratio:542/526;pointer-events:none}
+/* giro de cada dije: cambiá --giro en su línea (positivo = hacia la izquierda, negativo = hacia la derecha) */
+.pin__perlas,.pin__pua{transform:rotate(calc(var(--giro,0) * 1deg))}
 .pin img{position:absolute;max-width:none}
 /* alfiler liso: más chico, con la apertura sobre la "u"; el aro queda donde cuelgan los dijes */
 .pin__base{left:1.9%;top:22.5%;width:76.5%;z-index:2}
-.pin__perlas{width:37.6%;left:-20.1%;top:81.7%;transform-origin:88% 3%;z-index:1}
-.pin__pua{width:43.1%;left:-2.3%;top:88.1%;transform-origin:30% 2%;z-index:1}
+.pin__perlas{width:37.6%;left:-20.1%;top:81.7%;transform-origin:88% 3%;z-index:1;--giro:9}
+.pin__pua{width:43.1%;left:-2.3%;top:88.1%;transform-origin:30% 2%;z-index:1;--giro:14}
 
 /* =========================================================
    PROYECTOS (home)
