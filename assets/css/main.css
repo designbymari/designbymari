@@ -22,8 +22,10 @@
 }
 
 *,*::before,*::after{box-sizing:border-box}
-/* cursor propio (flecha metálica) en todo el sitio */
-html,a,button,[role="button"],label,summary,.strip,.idea,.chip,.ftag,.hito__pill,div.work{cursor:url(../img/cursor.png) 1 1,auto;cursor:-webkit-image-set(url(../img/cursor.png) 1x,url(../img/cursor@2x.png) 2x) 1 1,auto;cursor:image-set(url(../img/cursor.png) 1x,url(../img/cursor@2x.png) 2x) 1 1,auto}
+/* cursor propio (flecha metálica) en todo el sitio, salvo en lo clickeable */
+html{cursor:url(../img/cursor.png) 1 1,auto;cursor:-webkit-image-set(url(../img/cursor.png) 1x,url(../img/cursor@2x.png) 2x) 1 1,auto;cursor:image-set(url(../img/cursor.png) 1x,url(../img/cursor@2x.png) 2x) 1 1,auto}
+/* donde se puede hacer clic, la manito de siempre */
+a,button,[role="button"],label,summary,.strip,.idea,.chip,.cred__btn,.mbtn{cursor:pointer}
 html{-webkit-text-size-adjust:100%;scroll-behavior:auto;scrollbar-gutter:stable}
 .is-seen .loader{display:none}
 body{transition:opacity .5s ease}
